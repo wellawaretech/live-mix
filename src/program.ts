@@ -14,7 +14,7 @@ import { open, record, type Recording, type VideoPlane, type VideoPlayer } from 
 export type ProgramStatus =
   | { stage: "idle" }
   | { stage: "starting" }
-  | { stage: "live"; codec: string; plane: boolean }
+  | { stage: "live"; plane: boolean }
   | { stage: "error"; where: "encoder" | "program"; message: string }
 
 export type ProgramOptions = {
@@ -34,23 +34,24 @@ export function createProgram(options: ProgramOptions) {
   let run = 0
   let disposed = false
 
-  function teardown() {
+  /** Close the player and the recording, and invalidate any start in flight. */
+  function close() {
     run++
     player?.close()
     player = undefined
     rec?.stop().catch(() => {})
     rec = undefined
-    setTexture(undefined)
   }
 
   function describe(e: unknown): string {
-    if (e instanceof Error) return "kind" in e ? `${(e as { kind: string }).kind}: ${e.message}` : e.message
+    if (e instanceof Error) return "kind" in e ? `${e.kind}: ${e.message}` : e.message
     return String(e)
   }
 
   /** Start (or restart) the chain recording the node `nodeId`, which must be laid out. */
   async function start(nodeId: number) {
-    teardown()
+    close()
+    setTexture(undefined)
     let mine = run
     let stale = () => disposed || mine !== run
     setStatus({ stage: "starting" })
@@ -93,7 +94,7 @@ export function createProgram(options: ProgramOptions) {
     player = opened
     if (!plane) setTexture((opened as VideoPlayer).texture)
     opened.play()
-    setStatus({ stage: "live", codec: recording.codec ?? "?", plane })
+    setStatus({ stage: "live", plane })
     opened.failed.then((failure) => {
       if (failure && !stale()) setStatus({ stage: "error", where: "program", message: describe(failure) })
     })
@@ -102,9 +103,7 @@ export function createProgram(options: ProgramOptions) {
   onCleanup(() => {
     // No signal writes here: the owner is going away.
     disposed = true
-    run++
-    player?.close()
-    rec?.stop().catch(() => {})
+    close()
   })
 
   return {
@@ -120,11 +119,5 @@ export function createProgram(options: ProgramOptions) {
      */
     pause: () => rec?.pause(),
     resume: () => rec?.resume(),
-    /** Seconds encoded so far (plain read). */
-    encoded: () => rec?.duration() ?? 0,
-    /** Whether the program player waits for bytes (plain read). */
-    buffering: () => player?.buffering() ?? false,
-    /** Encoder failure, if one stopped the recording (plain read). */
-    encoderError: () => rec?.error(),
   }
 }
