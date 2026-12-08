@@ -6,8 +6,8 @@
     "appId": null,
     "displayName": "Live Mix",
     "windowSize": null,
-    "icon": null,
-    "iconBackground": null,
+    "icon": "./assets/icon.svg",
+    "iconBackground": "#1f2255",
     "uses": {
       "camera": true,
       "microphone": true,
