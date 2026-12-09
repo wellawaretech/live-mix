@@ -75,3 +75,8 @@ Tears of Steel © Blender Foundation, [mango.blender.org](https://mango.blender.
 under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), streamed
 from Wikimedia Commons. The app shows this credit over the picture for the first
 8 seconds of the film.
+
+## License
+
+Live Mix is under the [MIT license](LICENSE). The film is not part of this
+repository; it streams under its own license (see Credits).
