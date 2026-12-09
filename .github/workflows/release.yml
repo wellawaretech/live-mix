@@ -1,0 +1,60 @@
+# Builds the Live Mix Android APK, and on a version tag (v*) publishes
+# it as a GitHub release.
+#
+# Run by hand (Actions > release > Run workflow) it builds the APK and keeps
+# it as a workflow artifact, without publishing a release.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run check
+      # The test host renders offscreen through EGL; the runner image ships
+      # no GL libraries, so add Mesa's.
+      - name: Install Mesa
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2 libgl1-mesa-dri
+      - name: Test
+        run: bun run test
+      - name: Pack APK
+        run: |
+          bun run sol pack --apk -o dist/live-mix.apk
+          mv dist/live-mix-arm64-v8a.apk live-mix-android-arm64.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: live-mix-android-arm64
+          path: live-mix-android-arm64.apk
+          compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Live Mix $GITHUB_REF_NAME" \
+            --generate-notes

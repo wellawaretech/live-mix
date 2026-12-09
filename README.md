@@ -9,6 +9,17 @@ second behind the preview.
 > exists to show what SolidRT can do, and building it is how SolidRT itself
 > gets tested and pushed forward: gaps found here become fixes upstream.
 
+## Download
+
+An Android (arm64) APK from the [latest release](https://github.com/antoinevanwel/live-mix/releases/latest):
+[live-mix-android-arm64.apk](https://github.com/antoinevanwel/live-mix/releases/latest/download/live-mix-android-arm64.apk)
+
+The APK is signed with a development key. Allow installs from unknown
+sources to sideload it.
+
+Releases are built by [.github/workflows/release.yml](.github/workflows/release.yml)
+when a `v*` tag is pushed.
+
 ## The pipeline
 
 1. Source: the [Tears of Steel](https://mango.blender.org) 360p VP9
