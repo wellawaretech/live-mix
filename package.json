@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "solidrt": {
-    "appId": null,
+    "appId": "com.wellawaretech.livemix",
     "displayName": "Live Mix",
     "windowSize": null,
     "icon": "./assets/icon.svg",
@@ -11,11 +11,11 @@
     "uses": {
       "camera": true,
       "microphone": true,
-      "haptics": true,
+      "haptics": false,
       "internet": true,
-      "wake": true,
+      "wake": false,
       "exact-wake": false,
-      "notify": true,
+      "notify": false,
       "alarm": false
     },
     "backup": false,

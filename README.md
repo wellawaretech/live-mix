@@ -23,15 +23,14 @@ second behind the preview.
    fullscreen beneath the UI). Elsewhere there is no plane, so a texture
    player draws it.
 
-The fixed mode is sized for a low-end tablet (tested on a Galaxy Tab A7,
-SM-T500). The film was chosen for its 24 fps transcodes: Sintel's are 48 fps,
-twice the decode work for the same film time.
+The pipeline is sized for a low-end tablet (tested on a Galaxy Tab A7,
+SM-T500).
 
 ## Controls
 
-- Drag the tile to move it. The encoder pauses while it moves and resumes
-  100 ms after it settles, because the recorder's crop does not yet follow a
-  moving box in step with the frame it reads.
+- Drag the tile to move it. The encoder pauses while it moves, because the
+  recorder's crop does not yet follow a moving box in step with the frame it
+  reads.
 - Drag the camera bubble to move it inside the picture. The encoder keeps
   running.
 - The buttons under the picture go to the start of the film, play or pause,
@@ -73,8 +72,7 @@ without the dev server. `bun run pack --apk` builds an Android APK instead.
 
 Tears of Steel © Blender Foundation, [mango.blender.org](https://mango.blender.org),
 under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), streamed
-from Wikimedia Commons. The app shows this credit over the picture for the first
-8 seconds of the film.
+from Wikimedia Commons.
 
 ## License
 
