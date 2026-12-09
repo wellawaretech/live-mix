@@ -11,8 +11,8 @@ second behind the preview.
 
 ## Download
 
-An Android (arm64) APK from the [latest release](https://github.com/antoinevanwel/live-mix/releases/latest):
-[live-mix-android-arm64.apk](https://github.com/antoinevanwel/live-mix/releases/latest/download/live-mix-android-arm64.apk)
+An Android (arm64) APK from the [latest release](https://github.com/wellawaretech/live-mix/releases/latest):
+[live-mix-android-arm64.apk](https://github.com/wellawaretech/live-mix/releases/latest/download/live-mix-android-arm64.apk)
 
 The APK is signed with a development key. Allow installs from unknown
 sources to sideload it.
