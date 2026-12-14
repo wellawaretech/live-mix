@@ -5,6 +5,8 @@ and the front camera is laid over it in a round bubble. The mixed picture is
 encoded live and played back behind the UI as the program, a fraction of a
 second behind the preview.
 
+![Live Mix: the program fills the screen, with the preview tile (film, camera bubble and controls) at the bottom left](live-mix.jpg)
+
 > This is a demo application for [SolidRT](https://solidrt.com). It
 > exists to show what SolidRT can do, and building it is how SolidRT itself
 > gets tested and pushed forward: gaps found here become fixes upstream.
